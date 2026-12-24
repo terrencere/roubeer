@@ -106,6 +106,7 @@ footer { padding: clamp(64px, 8vw, 104px) 0 calc(40px + env(safe-area-inset-bott
   .poster img { height: 47svh; min-height: 0; max-height: none; aspect-ratio: auto; object-position: 50% 26%; } .poster h1 { font-size: 88px; margin-top: -30px; } .poster .what { width: min(80ch, 100% - 40px); margin: 9px auto 13px; font-size: 18px; } .poster .plate { font-size: 24px; padding: 13px 28px 14px; } .poster .fine { margin-top: 9px; font-size: 15px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.over-views { margin-bottom: 26px; }
 </style>
 </head>
 <body>
@@ -139,6 +140,16 @@ footer { padding: clamp(64px, 8vw, 104px) 0 calc(40px + env(safe-area-inset-bott
   </div>
 </section>
 
+<section class="part hold" id="new">
+  <h2 class="over-views">New in version 1.2</h2>
+  <div class="views">
+    <figure><img loading="lazy" src="art/5.jpg" alt="" width="1200" height="720"><figcaption>Something huge sits under a glass dome in the city, and it has rockets. Its door takes a key nobody has made yet.</figcaption></figure>
+    <figure><img loading="lazy" src="art/6.jpg" alt="" width="1200" height="720"><figcaption>Beat it, and this is yours. The arm on your back plugs in, and it runs four times as fast as you do.</figcaption></figure>
+    <figure><img loading="lazy" src="art/7.jpg" alt="" width="1200" height="720"><figcaption>Five strongholds guard five mines, two of them in new lands of snow and ash.</figcaption></figure>
+    <figure><img loading="lazy" src="art/8.jpg" alt="" width="1200" height="720"><figcaption>Twenty ores and minerals in deeper, harder stone, and a hundred new pieces of armour and tools to make from them.</figcaption></figure>
+  </div>
+</section>
+
 <section class="part hold join" id="together">
   <div class="code" aria-hidden="true">KX7-M4Q</div>
   <div>
@@ -163,7 +174,7 @@ footer { padding: clamp(64px, 8vw, 104px) 0 calc(40px + env(safe-area-inset-bott
 </section>
 </main>
 
-<footer class="hold"><p>Roubeer 1.1.0. Built with three.js, Electron and Chromium. Lettering in Grenze Gotisch and Barlow, under the SIL Open Font License.</p></footer>
+<footer class="hold"><p>Roubeer 1.2.0. Built with three.js, Electron and Chromium. Lettering in Grenze Gotisch and Barlow, under the SIL Open Font License.</p></footer>
 
 <script>
 (function () {
@@ -176,7 +187,9 @@ footer { padding: clamp(64px, 8vw, 104px) 0 calc(40px + env(safe-area-inset-bott
     var l = d.querySelector('.lane[data-os=' + k + ']'), p = l.querySelector('[data-also]'), a = l.querySelector('.plate'); if (p) { p.remove(); return; }
     a.href = 'play/'; a.textContent = 'Play'; a.removeAttribute('data-file'); a.setAttribute('aria-label', 'Play in the browser'); l.querySelector('p').textContent = 'The download is on its way. Until then, play in the browser.'; if (os === k) { d.getElementById('main').href = 'play/'; d.getElementById('main').textContent = 'Play in the browser'; d.getElementById('fine').textContent = 'The download is on its way.'; }
   }, check = function (files) { [['windows', /\.(exe|msi)$/i], ['mac', /(mac.*\.zip|\.dmg)$/i], ['android', /\.apk$/i]].forEach(function (q) { var f = files.filter(function (x) { return q[1].test(x.name) && x.size > 1e6; })[0], l = d.querySelector('.lane[data-os=' + q[0] + ']'), a = l.querySelector('[data-file]'); if (!f) { missing(q[0]); return; } a.href = f.url; l.querySelector('[data-size]').textContent = Math.round(f.size / 1e6); if (os === q[0] && os !== 'android') { d.getElementById('main').href = f.url; d.getElementById('fine').textContent = l.querySelector('p').textContent; } }); };
-  if (g) fetch('https://api.github.com/repos/' + g[1] + '/' + (repo && !/\.html?$/.test(repo) ? repo : location.hostname) + '/releases/latest').then(function (r) { return r.ok ? r.json() : r.status === 404 ? { assets: [] } : null; }).then(function (r) { if (r) check((r.assets || []).map(function (x) { return { name: x.name, size: x.size, url: x.browser_download_url }; })); }).catch(function () { /* offline, or asked too often: the plain links stay */ });
+  // Files older than this page count as not there yet: whoever installed them could not join the players here.
+  var num = function (v) { var m = /(\d+)\.(\d+)/.exec(v || ''); return m ? m[1] * 1000 + +m[2] : 0; }, old = function (r) { var n = num(r.tag_name); return n > 0 && n < num('1.2.0'); };
+  if (g) fetch('https://api.github.com/repos/' + g[1] + '/' + (repo && !/\.html?$/.test(repo) ? repo : location.hostname) + '/releases/latest').then(function (r) { return r.ok ? r.json() : r.status === 404 ? { assets: [] } : null; }).then(function (r) { if (r) check((old(r) ? [] : r.assets || []).map(function (x) { return { name: x.name, size: x.size, url: x.browser_download_url }; })); }).catch(function () { /* offline, or asked too often: the plain links stay */ });
   if (!os) return;
   var lane = d.querySelector('.lane[data-os=' + os + ']'), link = lane.querySelector('.plate'), main = d.getElementById('main'), fine = d.getElementById('fine'), pad = /iPad/.test(ua) || (os === 'ios' && !/iPhone|iPod/.test(ua));
   lane.classList.add('here'); main.href = link.href; main.textContent = { windows: 'Download for Windows', mac: 'Download for Mac', ios: 'Play on this ' + (pad ? 'iPad' : 'iPhone'), android: 'Play on this ' + (/Mobile/.test(ua) ? 'phone' : 'tablet') }[os];
