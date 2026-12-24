@@ -4,7 +4,7 @@
 
 **[Play or download](https://terrencere.github.io/roubeer/)**
 
-Roubeer is an open world you can dig up, build on and fight over. You wear heavy yellow armour, with a robotic arm on your back and a sharp steel shield on your left arm. Play alone, or with up to three friends on any mix of devices.
+Roubeer is an open world you can dig up, build on and fight over. You wear heavy armour, with a robotic arm on your back and a sharp steel shield on your left arm. Play alone, or with up to three friends on any mix of devices.
 
 ## Which one is for me?
 
