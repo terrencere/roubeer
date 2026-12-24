@@ -1,0 +1,10 @@
+// Keeps a copy of the game on the device, so it opens without the internet and starts quickly.
+const V = '39eb7e57', FILES = ["./","manifest.webmanifest","icons/icon-192.png","r39eb7e57/js/game.js","r39eb7e57/css/game.css","r39eb7e57/fonts/barlow-condensed-latin-500-normal.woff2","r39eb7e57/fonts/barlow-condensed-latin-600-normal.woff2","r39eb7e57/fonts/barlow-condensed-latin-700-normal.woff2","r39eb7e57/fonts/barlow-semi-condensed-latin-400-normal.woff2","r39eb7e57/fonts/barlow-semi-condensed-latin-500-normal.woff2","r39eb7e57/fonts/barlow-semi-condensed-latin-600-normal.woff2","r39eb7e57/fonts/grenze-gotisch-latin-wght-normal.woff2","r39eb7e57/img/aux_lo.webp","r39eb7e57/img/col_lo.webp","r39eb7e57/img/nrm_lo.webp"];
+self.addEventListener('install', (e) => { e.waitUntil(caches.open('roubeer-' + V).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())); });
+self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((l) => Promise.all(l.filter((k) => k.startsWith('roubeer-') && k !== 'roubeer-' + V).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
+self.addEventListener('fetch', (e) => {
+  const q = e.request, u = new URL(q.url); if (q.method !== 'GET' || u.origin !== self.location.origin) return;
+  // The page itself is asked for afresh when there is a connection, so friends end up on the same version. Everything it names is kept.
+  if (q.mode === 'navigate') { e.respondWith((async () => { const c = await caches.open('roubeer-' + V), old = await c.match('./'); try { const r = await Promise.race([fetch(q), new Promise((_, no) => setTimeout(() => no(new Error('slow')), old ? 4000 : 30000))]); if (r.ok) return r; return old || r; } catch (x) { if (old) return old; throw x; } })()); return; }
+  e.respondWith((async () => { const hit = await caches.match(q, { ignoreSearch: true }); if (hit) return hit; const r = await fetch(q); if (r.ok && u.pathname.includes('/r')) { const c = await caches.open('roubeer-' + V); c.put(q, r.clone()).catch(() => {}); } return r; })());
+});

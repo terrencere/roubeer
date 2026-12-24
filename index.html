@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Roubeer</title>
+<script>
+// A friend's invite goes straight to the game.
+if (/[?&]join=/.test(location.search)) location.replace('play/' + location.search);
+</script>
+<meta name="description" content="An open world you can dig up, build on and fight over. Alone or with up to three friends, on Windows, Mac, iPhone, iPad and Android.">
+<meta name="theme-color" content="#0d0a08">
+<link rel="icon" type="image/png" sizes="192x192" href="play/icons/icon-192.png">
+<link rel="apple-touch-icon" href="play/icons/apple-180.png">
+<meta property="og:title" content="Roubeer">
+<meta property="og:description" content="An open world you can dig up, build on and fight over. Alone or with up to three friends, on any device.">
+<meta property="og:image" content="https://terrencere.github.io/roubeer/art/card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; font-display: swap; src: url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 700; font-display: swap; src: url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2"); }
+@font-face { font-family: "Barlow Semi Condensed"; font-weight: 400; font-display: swap; src: url(fonts/barlow-semi-condensed-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Barlow Semi Condensed"; font-weight: 600; font-display: swap; src: url(fonts/barlow-semi-condensed-latin-600-normal.woff2) format("woff2"); }
+@font-face { font-family: "Grenze Gotisch"; font-weight: 100 900; font-display: swap; src: url(fonts/grenze-gotisch-latin-wght-normal.woff2) format("woff2"); }
+:root { --hill: #0d0a08; --ink: #17140f; --ochre: #e2a724; --bone: #eee8d5; --green: #1c4a39; --deep: #12342a; --steel: #6d6a5f; --mute: #b9b29c;
+  --sign: "Barlow Condensed", "Arial Narrow", sans-serif; --text: "Barlow Semi Condensed", "Arial Narrow", Arial, sans-serif; --place: "Grenze Gotisch", Georgia, serif; --wide: 1160px; --edge: max(20px, 4vw); }
+* { box-sizing: border-box; }
+html { background: var(--hill); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; color: var(--bone); font: 400 19px/1.5 var(--text); overflow-x: hidden; }
+h1, h2, h3, p, ol, figure { margin: 0; }
+img { display: block; max-width: 100%; }
+a { color: var(--ochre); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--bone); outline-offset: 3px; border-radius: 6px; }
+.hold { width: min(var(--wide), 100% - 2 * var(--edge)); margin-inline: auto; }
+
+/* The road-sign plate: every way into the game looks like this. */
+.plate { display: inline-block; background: var(--ochre); color: var(--ink); border-radius: 8px; box-shadow: inset 0 0 0 3px var(--ochre), inset 0 0 0 5px var(--ink); font: 700 24px/1.1 var(--sign); text-decoration: none; padding: 16px 28px 17px; }
+.plate:hover { background: #f0b839; box-shadow: inset 0 0 0 3px #f0b839, inset 0 0 0 5px var(--ink); }
+.plate:active { transform: translateY(1px); }
+
+/* The poster. The hill under his feet becomes the ground of the page. */
+.poster { position: relative; text-align: center; padding-bottom: clamp(56px, 8vw, 104px); }
+.poster picture { display: block; }
+.poster img { width: 100%; height: clamp(380px, 60svh, 820px); object-fit: cover; object-position: 50% 45%; -webkit-mask-image: linear-gradient(#000 84%, transparent); mask-image: linear-gradient(#000 84%, transparent); }
+.poster h1 { position: relative; margin-top: clamp(-52px, -3.4vw, -30px); font: 600 clamp(104px, min(13.5vw, 20svh), 206px)/.8 var(--place); letter-spacing: -.012em; color: var(--ochre); }
+.poster .what { width: min(56ch, 100% - 40px); margin: 20px auto 24px; font-size: clamp(20px, 1.7vw, 23px); line-height: 1.38; text-wrap: balance; }
+.poster .plate { font-size: clamp(27px, 2.4vw, 31px); padding: 19px 36px 20px; }
+.poster .fine { margin: 13px auto 0; width: calc(100% - 40px); color: var(--mute); font-size: 17px; }
+
+/* The gantry: one overhead sign, a lane for each device. */
+.over { position: relative; padding-top: 45px; }
+.over::before { content: ""; position: absolute; inset: 8px 0 auto; height: 34px; background: linear-gradient(var(--steel), var(--steel)) 0 0 / 100% 4px no-repeat, linear-gradient(var(--steel), var(--steel)) 0 100% / 100% 4px no-repeat, repeating-linear-gradient(58deg, transparent 0 21px, var(--steel) 21px 24px, transparent 24px 45px), repeating-linear-gradient(-58deg, transparent 0 21px, var(--steel) 21px 24px, transparent 24px 45px); opacity: .55; }
+.board { position: relative; background: var(--green); border-radius: 14px; box-shadow: inset 0 0 0 4px var(--green), inset 0 0 0 7px var(--bone), 0 18px 40px rgba(0, 0, 0, .5); padding: 7px; }
+.lanes { display: grid; grid-template-columns: repeat(4, 1fr); }
+.lane { display: grid; grid-template-rows: auto 1fr auto auto; justify-items: center; text-align: center; gap: 8px; padding: 30px 18px 22px; }
+.lane + .lane { border-left: 3px solid rgba(238, 232, 213, .34); }
+.lane h3 { font: 600 clamp(33px, 3.2vw, 42px)/.95 var(--place); }
+.lane p a { color: #fff3cf; } .lane p { color: #cfdacd; font-size: 17px; line-height: 1.35; max-width: 20ch; }
+.lane .plate { margin-top: 10px; font-size: 22px; padding: 13px 20px 14px; }
+.lane svg { width: 34px; height: 44px; margin-top: 14px; fill: var(--bone); }
+.lane.here { background: var(--deep); }
+.lane.here svg { fill: var(--ochre); }
+.lane:first-child { border-radius: 8px 0 0 8px; } .lane:last-child { border-radius: 0 8px 8px 0; }
+.also { padding: 26px 0 0; text-align: center; color: var(--mute); }
+
+section.part { padding: clamp(64px, 9vw, 116px) 0 0; }
+h2 { font: 600 clamp(48px, 5.8vw, 76px)/.92 var(--place); color: var(--bone); letter-spacing: -.008em; }
+
+/* Pictures from the game. */
+.views { display: grid; grid-template-columns: repeat(12, 1fr); gap: 34px 22px; }
+.views figure:nth-child(1), .views figure:nth-child(4) { grid-column: span 7; } .views figure:nth-child(2), .views figure:nth-child(3) { grid-column: span 5; }
+.views img { width: 100%; height: clamp(240px, 27vw, 372px); object-fit: cover; border-radius: 6px; }
+.views figcaption { margin-top: 12px; max-width: 46ch; color: #d9d2bc; font-size: 18px; line-height: 1.42; }
+
+/* Playing together. */
+.join { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 84px); align-items: center; }
+.code { justify-self: center; font: 700 clamp(62px, 8.2vw, 112px)/1 var(--sign); letter-spacing: .045em; padding: 34px 40px 38px; border-radius: 14px; box-shadow: inset 0 0 0 5px var(--ochre), inset 0 0 0 9px var(--ink); transform: rotate(-2.2deg); white-space: nowrap; background: var(--ochre); color: var(--ink); }
+.join ol { list-style: none; padding: 0; counter-reset: s; display: grid; gap: 22px; margin: 28px 0 26px; }
+.join li { counter-increment: s; display: grid; grid-template-columns: 46px 1fr; gap: 16px; }
+.join li::before { content: counter(s); width: 46px; height: 46px; border-radius: 8px; display: grid; place-items: center; background: var(--green); box-shadow: inset 0 0 0 2px var(--green), inset 0 0 0 4px var(--bone); font: 700 25px/1 var(--sign); }
+.join b, .first b { font-weight: 600; color: #fff9e6; }
+.quiet { color: var(--mute); font-size: 17px; max-width: 60ch; }
+
+/* First-time notes. */
+.first { margin-top: 30px; border-top: 3px solid var(--green); }
+.first details { border-bottom: 3px solid var(--green); }
+.first summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 20px 4px; font: 600 27px/1.1 var(--sign); }
+.first summary::-webkit-details-marker { display: none; }
+.first summary::after { content: ""; flex: none; width: 13px; height: 13px; border: solid var(--ochre); border-width: 0 4px 4px 0; transform: rotate(45deg) translate(-3px, -3px); }
+.first details[open] summary::after { transform: rotate(-135deg) translate(-3px, -3px); }
+.first ol, .first p { padding: 0 4px 24px; max-width: 66ch; } .first ol { padding-left: 1.5em; display: grid; gap: 7px; } .first ol + p { margin-top: -10px; color: var(--mute); }
+footer { padding: clamp(64px, 8vw, 104px) 0 calc(40px + env(safe-area-inset-bottom, 0px)); color: var(--mute); font-size: 16px; }
+
+@media (max-width: 860px) {
+  .poster img { height: auto; aspect-ratio: 4 / 4.7; max-height: 62svh; object-position: 50% 45%; }
+  .poster h1 { margin-top: -26px; font-size: clamp(92px, 27vw, 150px); } .poster .what { width: min(33ch, 100% - 40px); margin: 22px auto 26px; }
+  .lanes { grid-template-columns: 1fr; }
+  .lane { grid-template-columns: 1fr auto; grid-template-rows: auto auto; justify-items: start; text-align: left; gap: 2px 16px; padding: 18px 16px 19px 18px; align-items: center; }
+  .lane + .lane { border-left: 0; border-top: 3px solid rgba(238, 232, 213, .34); }
+  .lane h3 { font-size: 35px; } .lane p { max-width: none; font-size: 16.5px; } .lane .plate { grid-column: 2; grid-row: 1 / 3; margin: 0; padding: 14px 18px 15px; } .lane svg { display: none; }
+  .lane:first-child { border-radius: 8px 8px 0 0; } .lane:last-child { border-radius: 0 0 8px 8px; }
+  .views { display: block; } .views figure + figure { margin-top: 30px; } .views img { height: auto; aspect-ratio: 16 / 10; }
+  .join { grid-template-columns: 1fr; gap: 40px; } .join .code { order: 2; font-size: clamp(54px, 17vw, 90px); padding: 24px 28px 27px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header class="poster">
+  <picture><source media="(max-width: 860px)" srcset="art/tall.jpg"><img src="art/wide.jpg" width="2600" height="1000" alt="A figure in heavy armour stands on a hill before a huge red sun, back turned, a robotic arm raised into the lightning. Thousands of torches burn below."></picture>
+  <h1>Roubeer</h1>
+  <p class="what">An open world you can dig up, build on and fight over. Alone, or with up to three friends on any device.</p>
+  <p><a class="plate" id="main" href="play/">Play in the browser</a></p>
+  <p class="fine" id="fine">Nothing to install.</p>
+</header>
+
+<main>
+<div class="hold over" id="get">
+  <div class="board">
+    <div class="lanes">
+      <div class="lane" data-os="windows"><h3>Windows</h3><p>Windows 10 and 11. 112 MB.</p><a class="plate" data-file="Roubeer-Setup.exe" href="files/Roubeer-Setup.exe" aria-label="Download for Windows">Download</a><svg viewBox="0 0 34 44" aria-hidden="true"><path d="M12 0h10v22h12L17 44 0 22h12z"/></svg></div>
+      <div class="lane" data-os="mac"><h3>Mac</h3><p>macOS 13 or newer, any Mac chip. 231 MB.</p><a class="plate" data-file="Roubeer-Mac.zip" href="files/Roubeer-Mac.zip" aria-label="Download for Mac">Download</a><svg viewBox="0 0 34 44" aria-hidden="true"><path d="M12 0h10v22h12L17 44 0 22h12z"/></svg></div>
+      <div class="lane" data-os="ios"><h3>iPhone, iPad</h3><p>iOS 16.4 or newer. Opens here, then lives on your Home Screen.</p><a class="plate" href="play/" aria-label="Play on iPhone or iPad">Play</a><svg viewBox="0 0 34 44" aria-hidden="true"><path d="M12 0h10v22h12L17 44 0 22h12z"/></svg></div>
+      <div class="lane" data-os="android"><h3>Android</h3><p>Installs from Chrome, like an app. Or <a data-file="Roubeer-Android.apk" href="files/Roubeer-Android.apk">get the APK</a>, 7 MB.</p><a class="plate" href="play/" aria-label="Play on Android">Play</a><svg viewBox="0 0 34 44" aria-hidden="true"><path d="M12 0h10v22h12L17 44 0 22h12z"/></svg></div>
+    </div>
+  </div>
+  <p class="also">Chromebook, Linux or in a hurry? <a href="play/">Play in the browser</a>, on any of them.</p>
+</div>
+
+<section class="part hold">
+  <div class="views">
+    <figure><img loading="lazy" src="art/1.jpg" alt="" width="1200" height="720"><figcaption>A city came down here two hundred years ago. Walk its towers, dig under them, carry off what still works.</figcaption></figure>
+    <figure><img loading="lazy" src="art/2.jpg" alt="" width="1200" height="720"><figcaption>Fight with the shield, the robotic arm, or both at once.</figcaption></figure>
+    <figure><img loading="lazy" src="art/3.jpg" alt="" width="1200" height="720"><figcaption>The arm takes attachments: a line to swing on, digging jaws, a magnet, a cutting wheel.</figcaption></figure>
+    <figure><img loading="lazy" src="art/4.jpg" alt="" width="1200" height="720"><figcaption>After dark the old machines wake up. Keep a fire going and your friends close.</figcaption></figure>
+  </div>
+</section>
+
+<section class="part hold join" id="together">
+  <div class="code" aria-hidden="true">KX7-M4Q</div>
+  <div>
+    <h2>Play together</h2>
+    <ol>
+      <li><span><b>One of you opens a world.</b> Choose Play together, then Start a world with friends.</span></li>
+      <li><span><b>Send your friends the code.</b> It is six signs long and the game makes it for you.</span></li>
+      <li><span><b>They type it in and join.</b> Any mix of phones, tablets, Macs and PCs works, up to four players.</span></li>
+    </ol>
+    <p class="quiet">There is no account to make. You link straight to each other, so everyone in a world can see the others’ internet address: play with people you know. It works best on Wi-Fi.</p>
+  </div>
+</section>
+
+<section class="part hold" id="first">
+  <h2>The first time you open it</h2>
+  <div class="first">
+    <details data-os="windows"><summary>Windows</summary><ol><li>Open Roubeer-Setup.exe. If your browser holds it back, choose <b>Keep</b>.</li><li>Windows may say it protected your PC, because the app is not registered with Microsoft. Choose <b>More info</b>, then <b>Run anyway</b>.</li><li>If Windows asks about the network, choose <b>Allow</b>, so friends can reach you.</li></ol></details>
+    <details data-os="mac"><summary>Mac</summary><ol><li>Open the download and drag Roubeer into Applications.</li><li>Open it once. macOS says it could not check the app, because it is not registered with Apple. Choose <b>Done</b>.</li><li>Go to System Settings, then <b>Privacy &amp; Security</b>. Scroll down and choose <b>Open Anyway</b>.</li></ol><p>You only do this once. If it asks about your local network, choose Allow, so friends in the same house can join.</p></details>
+    <details data-os="ios"><summary>iPhone and iPad</summary><ol><li>Tap Play above, in Safari.</li><li>Before you start, tap <b>Share</b> and choose <b>Add to Home Screen</b>. If you see no Share button, it is behind the three dots.</li><li>Open Roubeer from your Home Screen. It fills the screen, works without internet and keeps your world.</li></ol></details>
+    <details data-os="android"><summary>Android</summary><ol><li>Tap Play above, in Chrome.</li><li>On the title screen, tap <b>Install</b>. If it is not there yet, open Chrome’s menu and choose <b>Add to Home screen</b>.</li><li>Open Roubeer from your Home screen. It fills the screen and works without internet.</li></ol><p>The APK is the same game as a file, for Android 8 or newer. Your phone will warn that it comes from outside the Play Store and ask you to allow it. From 2027 Google asks for extra steps before it installs apps like that, so the way above is easier.</p></details>
+  </div>
+</section>
+</main>
+
+<footer class="hold"><p>Roubeer 1.1.0. Built with three.js, Electron and Chromium. Lettering in Grenze Gotisch and Barlow, under the SIL Open Font License.</p></footer>
+
+<script>
+(function () {
+  var ua = navigator.userAgent, d = document, os = /iPhone|iPod|iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? 'ios' : /Android/.test(ua) ? 'android' : /Windows/.test(ua) ? 'windows' : /Macintosh/.test(ua) ? 'mac' : '';
+  // On GitHub the large files sit in the project's newest release; anywhere else they sit in a folder beside this page.
+  var g = /^([\w-]+)\.github\.io$/.exec(location.hostname), repo = location.pathname.split('/')[1], base = g ? 'https://github.com/' + g[1] + '/' + (repo && !/\.html?$/.test(repo) ? repo : location.hostname) + '/releases/latest/download/' : 'files/';
+  d.querySelectorAll('[data-file]').forEach(function (a) { a.href = base + a.dataset.file; });
+  if (!os) return;
+  var lane = d.querySelector('.lane[data-os=' + os + ']'), link = lane.querySelector('.plate'), main = d.getElementById('main'), fine = d.getElementById('fine'), pad = /iPad/.test(ua) || (os === 'ios' && !/iPhone|iPod/.test(ua));
+  lane.classList.add('here'); main.href = link.href; main.textContent = { windows: 'Download for Windows', mac: 'Download for Mac', ios: 'Play on this ' + (pad ? 'iPad' : 'iPhone'), android: 'Play on this ' + (/Mobile/.test(ua) ? 'phone' : 'tablet') }[os];
+  fine.textContent = os === 'ios' ? 'Then add it to your Home Screen, and it opens like an app.' : os === 'android' ? 'Then install it from the title screen, and it opens like an app.' : lane.querySelector('p').textContent; if (os === 'ios' || os === 'android') link.setAttribute('aria-label', main.textContent);
+  var first = d.querySelector('.first details[data-os=' + os + ']'); first.open = true; first.parentNode.prepend(first);
+})();
+</script>
+</body>
+</html>
