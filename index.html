@@ -102,6 +102,9 @@ footer { padding: clamp(64px, 8vw, 104px) 0 calc(40px + env(safe-area-inset-bott
   .views { display: block; } .views figure + figure { margin-top: 30px; } .views img { height: auto; aspect-ratio: 16 / 10; }
   .join { grid-template-columns: 1fr; gap: 40px; } .join .code { order: 2; font-size: clamp(54px, 17vw, 90px); padding: 24px 28px 27px; }
 }
+@media (max-height: 500px) and (orientation: landscape) {
+  .poster img { height: 47svh; min-height: 0; max-height: none; aspect-ratio: auto; object-position: 50% 26%; } .poster h1 { font-size: 88px; margin-top: -30px; } .poster .what { width: min(80ch, 100% - 40px); margin: 9px auto 13px; font-size: 18px; } .poster .plate { font-size: 24px; padding: 13px 28px 14px; } .poster .fine { margin-top: 9px; font-size: 15px; }
+}
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>

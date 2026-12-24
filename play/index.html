@@ -14,11 +14,11 @@
 <meta property="og:title" content="Roubeer">
 <meta property="og:description" content="An open world to dig, build and fight in, alone or with friends on any device.">
 <meta property="og:image" content="icons/card.jpg">
-<link rel="modulepreload" href="r39eb7e57/js/game.js">
+<link rel="modulepreload" href="r611c8d59/js/game.js">
 <script>window.ROUBEER_TOGETHER = 1;</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#1c4436">
-<link rel="stylesheet" href="r39eb7e57/css/game.css">
+<link rel="stylesheet" href="r611c8d59/css/game.css">
 </head>
 <body class="loading">
 <canvas id="view" aria-label="Game view"></canvas>
@@ -70,7 +70,7 @@
   };
   var start = function (lite) {
     if (started) return; started = true; R.lite = !!lite; board('Opening the road', ''); $('loadbar').style.width = ''; R.mark('Opening the road');
-    import('./r39eb7e57/js/game.js').catch(function (e) { R.fail('The game files did not load', e); });
+    import('./r611c8d59/js/game.js').catch(function (e) { R.fail('The game files did not load', e); });
     setInterval(function () { if (!over && !R.wait && d.body.classList.contains('loading') && Date.now() - since > 45000) $('loadnote').textContent = 'Still working on this step. If it does not move in a minute, close the page and open it again.'; }, 5000);
   };
   addEventListener('error', function (e) { var t = e.target; if (started && t && t !== window && (t.src || t.href) && d.body.classList.contains('loading')) R.fail('A game file did not load', String(t.src || t.href).split('?')[0].split('/').pop()); }, true);
@@ -98,7 +98,7 @@ if ('serviceWorker' in navigator && location.protocol === 'https:' || /^(localho
 (function () {
   var d = document, ua = navigator.userAgent, app = matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches || navigator.standalone, ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1); if (app) return;
   var tip = function (t, fn) { var g = d.querySelector('#load .gantry'), old = d.getElementById('loadtip'); if (old) old.remove(); var p = d.createElement(fn ? 'button' : 'p'); p.id = 'loadtip'; p.textContent = t; if (fn) { p.className = 'go thin'; p.onclick = fn; } g.appendChild(p); };
-  if (ios) tip('To keep it like an app, tap Share, then Add to Home Screen. Do it before you start a world: the app keeps its own.');
+  if (ios) tip('To keep it like an app, tap Share (it may be behind the three dots), then Add to Home Screen. Do it before you start a world: the app keeps its own.');
   // Browsers that can install the game say so after a while: on the first board if it is still up, and always on the title.
   var tell = function (fn) { window.roubeerInstall = fn; dispatchEvent(new Event('roubeer-install')); var t = d.getElementById('loadtip'); if (!fn && t) t.remove(); };
   addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); var go = function () { e.prompt(); e.userChoice.then(function (c) { if (c.outcome === 'accepted') tell(null); }); }; tell(go); if (d.body.classList.contains('loading') && !d.getElementById('loadbar').style.width) tip('Install', go); });
