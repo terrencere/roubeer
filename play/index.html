@@ -14,11 +14,11 @@
 <meta property="og:title" content="Roubeer">
 <meta property="og:description" content="An open world to dig, build and fight in, alone or with friends on any device.">
 <meta property="og:image" content="icons/card.jpg">
-<link rel="modulepreload" href="rdcfa21fa/js/game.js">
+<link rel="modulepreload" href="rea12956c/js/game.js">
 <script>window.ROUBEER_TOGETHER = 1;</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#1c4436">
-<link rel="stylesheet" href="rdcfa21fa/css/game.css">
+<link rel="stylesheet" href="rea12956c/css/game.css">
 </head>
 <body class="loading">
 <canvas id="view" aria-label="Game view"></canvas>
@@ -74,7 +74,7 @@
   };
   var start = function (lite) {
     if (started) return; started = true; R.lite = !!lite; board('Opening the road', ''); $('loadbar').style.width = ''; R.mark('Opening the road');
-    import('./rdcfa21fa/js/game.js').catch(function (e) { R.fail('The game files did not load', e); });
+    import('./rea12956c/js/game.js').catch(function (e) { R.fail('The game files did not load', e); });
     setInterval(function () { if (!over && !R.wait && d.body.classList.contains('loading') && Date.now() - since > 45000) $('loadnote').textContent = T('Still working on this step. If it does not move in a minute, close the page and open it again.'); }, 5000);
   };
   addEventListener('error', function (e) { var t = e.target; if (started && t && t !== window && (t.src || t.href) && d.body.classList.contains('loading')) R.fail('A game file did not load', String(t.src || t.href).split('?')[0].split('/').pop()); }, true);
