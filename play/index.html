@@ -14,16 +14,17 @@
 <meta property="og:title" content="Roubeer">
 <meta property="og:description" content="An open world to dig, build and fight in, alone or with friends on any device.">
 <meta property="og:image" content="icons/card.jpg">
-<link rel="modulepreload" href="r64a9fcd6/js/game.js">
+<link rel="modulepreload" href="rdcfa21fa/js/game.js">
 <script>window.ROUBEER_TOGETHER = 1;</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#1c4436">
-<link rel="stylesheet" href="r64a9fcd6/css/game.css">
+<link rel="stylesheet" href="rdcfa21fa/css/game.css">
 </head>
 <body class="loading">
 <canvas id="view" aria-label="Game view"></canvas>
 <div id="hud" aria-hidden="true"></div>
 <div id="touch"></div>
+<div id="over"></div>
 <div id="screens"></div>
 <main id="load">
   <div class="gantry">
@@ -43,14 +44,17 @@
   var phone = /iPhone|iPad|iPod|Android/i.test(ua) || (navigator.maxTouchPoints > 1 && window.matchMedia && matchMedia('(pointer: coarse)').matches);
   var read = function (s, k) { try { return JSON.parse(window[s].getItem(k)); } catch (e) { return null; } };
   var write = function (s, k, v) { try { v ? window[s].setItem(k, JSON.stringify(v)) : window[s].removeItem(k); } catch (e) { /* storage is off */ } };
+  // The first words come before the rest of the game, so they bring their own French along.
+  var FR = (read('localStorage', 'roubeer.options.1') || {}).lang === 'fr' && { 'Opening the road': 'On ouvre le chemin', 'Headphones help. So does a clear desk.': 'Des \u00e9couteurs, \u00e7a aide. Un bureau d\u00e9gag\u00e9 aussi.', 'Load the lighter version': 'Charger la version l\u00e9g\u00e8re', 'Try again': 'R\u00e9essayer', 'Stopped while playing. ': 'Arr\u00eat\u00e9 en jouant. ', 'Stopped at: ': 'Arr\u00eat\u00e9 \u00e0\u00a0: ', 'the start': 'au d\u00e9but', 'Starting again': 'On recommence', 'Close this page and open it again': 'Ferme cette page et rouvre-la', 'It could not start over by itself.': 'Elle n\u2019a pas pu repartir toute seule.', 'The game files did not load': 'Les fichiers du jeu n\u2019ont pas charg\u00e9', 'A game file did not load': 'Un fichier du jeu n\u2019a pas charg\u00e9', 'Still working on this step. If it does not move in a minute, close the page and open it again.': 'On travaille encore l\u00e0-dessus. Si rien ne bouge d\u2019ici une minute, ferme la page et rouvre-la.', 'Join your friend\u2019s world': 'Rejoins le monde de ton ami', 'The code is ': 'Le code est ', '. You bring your own gear and take home what you gather.': '. Tu apportes ton \u00e9quipement et tu rapportes ce que tu ramasses.', 'Join': 'Joindre', 'Play on my own': 'Jouer en solo', 'Your name': 'Ton nom', 'What friends will see': 'Ce que tes amis vont voir', 'It stopped while loading last time': 'Le chargement s\u2019est arr\u00eat\u00e9 la derni\u00e8re fois', 'It got as far as: ': 'Il s\u2019est rendu \u00e0\u00a0: ', '. The lighter version needs less memory.': '. La version l\u00e9g\u00e8re prend moins de m\u00e9moire.', 'Load it as before': 'Charger comme avant', 'Tap to start': 'Touche pour commencer', 'Ready to load': 'Pr\u00eat \u00e0 charger', 'If it closed by itself last time, try the lighter version. It needs less memory.': 'S\u2019il s\u2019est ferm\u00e9 tout seul la derni\u00e8re fois, essaie la version l\u00e9g\u00e8re. Elle prend moins de m\u00e9moire.', 'Best with sound, and on Wi-Fi the first time.': 'Meilleur avec le son, et en Wi-Fi la premi\u00e8re fois.', 'Best with sound.': 'Meilleur avec le son.', 'Start': 'Commencer', 'Opening the older world': 'Ouverture de l\u2019ancien monde', 'Install': 'Installer', 'To keep it like an app, tap Share (it may be behind the three dots), then Add to Home Screen. Do it before you start a world: the app keeps its own.': 'Pour le garder comme une appli, touche Partager (parfois derri\u00e8re les trois points), puis Ajouter \u00e0 l\u2019\u00e9cran d\u2019accueil. Fais-le avant de commencer un monde\u00a0: l\u2019appli garde les siens.' };
+  var T = function (s) { return (FR && FR[s]) || s; }; if (FR) { d.documentElement.lang = 'fr-CA'; $('loadline').textContent = T($('loadline').textContent); $('loadnote').textContent = T($('loadnote').textContent); }
   var was = read('localStorage', KEY), ask = read('sessionStorage', 'roubeer.ask'), go = read('sessionStorage', 'roubeer.go'); write('sessionStorage', 'roubeer.ask', null);
   // Where storage is refused, the choice travels in the address instead.
   var tag = /^#roubeer-(\w+)$/.exec(location.hash); if (tag) { ask = ask || tag[1]; try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { location.hash = ''; } }
   var stage = '', since = 0, started = false, over = false;
   var board = function (title, note, buttons) {
-    var l = $('load'), g = $('loadgo'); l.hidden = false; l.classList.remove('off'); d.body.classList.add('loading'); $('loadline').textContent = title; $('loadnote').textContent = note || ''; g.textContent = ''; g.hidden = !buttons; g.previousElementSibling.hidden = !!buttons;
+    var l = $('load'), g = $('loadgo'); l.hidden = false; l.classList.remove('off'); d.body.classList.add('loading'); $('loadline').textContent = T(title); $('loadnote').textContent = T(note || ''); g.textContent = ''; g.hidden = !buttons; g.previousElementSibling.hidden = !!buttons;
     if (buttons && d.pointerLockElement) d.exitPointerLock();
-    (buttons || []).forEach(function (b, i) { var q = d.createElement('button'); q.className = 'go ' + (i ? 'thin' : 'plate'); q.textContent = b[0]; q.addEventListener('click', b[1]); g.appendChild(q); });
+    (buttons || []).forEach(function (b, i) { var q = d.createElement('button'); q.className = 'go ' + (i ? 'thin' : 'plate'); q.textContent = T(b[0]); q.addEventListener('click', b[1]); g.appendChild(q); });
   };
   // Starts the page over. Viewers can take a few seconds to do it, so the board answers at once.
   var again = function (how, title) {
@@ -59,33 +63,33 @@
   };
   var device = function () { var m = /(iPhone|iPad|Android)[^;)]*(?:; CPU (?:iPhone )?OS (\d+)_(\d+))?/.exec(ua), v = /Version\/([\d.]+)/.exec(ua); return (m ? m[1] : 'computer') + (v ? ', Safari ' + v[1] : ''); };
   var R = window.roubeerRun = {
-    lite: false, phone: phone, again: again, board: function (t, n, b) { over = true; write('localStorage', KEY, null); board(t, n, b); },
+    lite: false, phone: phone, words: T, again: again, board: function (t, n, b) { over = true; write('localStorage', KEY, null); board(t, n, b); },
     // Notes how far loading got. If the phone closes the page, the next visit knows where.
     mark: function (s, tier) { if (s === stage) return; stage = s; since = Date.now(); write('localStorage', KEY, { s: s, q: tier || '', lite: R.lite }); },
     safe: function () { write('localStorage', KEY, null); }, back: function () { if (stage && !over) write('localStorage', KEY, { s: stage, lite: R.lite }); },
     fail: function (title, e) {
       if (over) return; over = true; write('localStorage', KEY, null); var why = String((e && e.message) || e || 'no reason given').slice(0, 220);
-      board(title, (stage === 'playing' ? 'Stopped while playing. ' : 'Stopped at: ' + (stage || 'the start') + '. ') + why.charAt(0).toUpperCase() + why.slice(1) + '. (' + device() + (R.lite ? ', light' : '') + ')', (R.lite ? [] : [['Load the lighter version', function () { again('lite'); }]]).concat([['Try again', function () { again('go'); }]]));
+      board(title, (stage === 'playing' ? T('Stopped while playing. ') : T('Stopped at: ') + (stage || T('the start')) + '. ') + why.charAt(0).toUpperCase() + why.slice(1) + '. (' + device() + (R.lite ? ', light' : '') + ')', (R.lite ? [] : [['Load the lighter version', function () { again('lite'); }]]).concat([['Try again', function () { again('go'); }]]));
     },
   };
   var start = function (lite) {
     if (started) return; started = true; R.lite = !!lite; board('Opening the road', ''); $('loadbar').style.width = ''; R.mark('Opening the road');
-    import('./r64a9fcd6/js/game.js').catch(function (e) { R.fail('The game files did not load', e); });
-    setInterval(function () { if (!over && !R.wait && d.body.classList.contains('loading') && Date.now() - since > 45000) $('loadnote').textContent = 'Still working on this step. If it does not move in a minute, close the page and open it again.'; }, 5000);
+    import('./rdcfa21fa/js/game.js').catch(function (e) { R.fail('The game files did not load', e); });
+    setInterval(function () { if (!over && !R.wait && d.body.classList.contains('loading') && Date.now() - since > 45000) $('loadnote').textContent = T('Still working on this step. If it does not move in a minute, close the page and open it again.'); }, 5000);
   };
   addEventListener('error', function (e) { var t = e.target; if (started && t && t !== window && (t.src || t.href) && d.body.classList.contains('loading')) R.fail('A game file did not load', String(t.src || t.href).split('?')[0].split('/').pop()); }, true);
   // Someone who followed a friend's link gives a name and goes straight in.
   var inv = /[?&]join=([A-Za-z0-9]{3})-?([A-Za-z0-9]{3})(?:&|$)/.exec(location.search), invite = function (code) {
     var me = read('localStorage', 'roubeer.coop.1') || {}, l = d.createElement('label'), i = d.createElement('input'), tidy = function () { try { history.replaceState(null, '', location.pathname); } catch (e) { /* the address keeps it */ } };
-    board('Join your friend\u2019s world', 'The code is ' + code + '. You bring your own gear and take home what you gather.', [['Join', function () { me.name = i.value.replace(/[<>]/g, '').slice(0, 16); write('localStorage', 'roubeer.coop.1', me); try { sessionStorage.setItem('roubeer.join', code); } catch (e) { /* storage is off */ } tidy(); start(!!(was && was.lite)); }], ['Play on my own', function () { tidy(); start(false); }]]);
-    d.body.classList.add('invited'); l.textContent = 'Your name'; l.className = 'loadname'; i.maxLength = 16; i.autocomplete = 'off'; i.spellcheck = false; i.placeholder = 'What friends will see'; i.value = me.name || ''; i.addEventListener('keydown', function (e) { if (e.key === 'Enter') $('loadgo').querySelector('button').click(); }); l.appendChild(i); $('loadgo').insertBefore(l, $('loadgo').firstChild);
+    board('Join your friend\u2019s world', T('The code is ') + code + T('. You bring your own gear and take home what you gather.'), [['Join', function () { me.name = i.value.replace(/[<>]/g, '').slice(0, 16); write('localStorage', 'roubeer.coop.1', me); try { sessionStorage.setItem('roubeer.join', code); } catch (e) { /* storage is off */ } tidy(); start(!!(was && was.lite)); }], ['Play on my own', function () { tidy(); start(false); }]]);
+    d.body.classList.add('invited'); l.textContent = T('Your name'); l.className = 'loadname'; i.maxLength = 16; i.autocomplete = 'off'; i.spellcheck = false; i.placeholder = T('What friends will see'); i.value = me.name || ''; i.addEventListener('keydown', function (e) { if (e.key === 'Enter') $('loadgo').querySelector('button').click(); }); l.appendChild(i); $('loadgo').insertBefore(l, $('loadgo').firstChild);
   };
   if (inv && !ask) invite((inv[1] + '-' + inv[2]).toUpperCase());
   else if (ask === 'lite') start(true); else if (ask || go) start(false);
   else if (was && was.s && phone) {
     // Stopped half-way through loading, or left without a goodbye: an app can close a page without telling it, so that one is only a hint.
     var mid = !/^(playing|the title screen|Ready)$/.test(was.s), pick = [['Load the lighter version', function () { start(true); }], [was.lite || mid ? 'Load it as before' : 'Tap to start', function () { start(!!was.lite); }]];
-    if (mid) board('It stopped while loading last time', 'It got as far as: ' + was.s + '. The lighter version needs less memory.', pick);
+    if (mid) board('It stopped while loading last time', T('It got as far as: ') + was.s + T('. The lighter version needs less memory.'), pick);
     else board('Ready to load', was.lite ? '' : 'If it closed by itself last time, try the lighter version. It needs less memory.', was.lite ? [['Tap to start', function () { start(true); }]] : pick.reverse());
   }
   else if (phone) board('Ready to load', 'Best with sound, and on Wi-Fi the first time.', [['Tap to start', function () { start(false); }]]);
@@ -97,7 +101,7 @@
 if ('serviceWorker' in navigator && location.protocol === 'https:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
 (function () {
   var d = document, ua = navigator.userAgent, app = matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches || navigator.standalone, ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1); if (app) return;
-  var tip = function (t, fn) { var g = d.querySelector('#load .gantry'), old = d.getElementById('loadtip'); if (old) old.remove(); var p = d.createElement(fn ? 'button' : 'p'); p.id = 'loadtip'; p.textContent = t; if (fn) { p.className = 'go thin'; p.onclick = fn; } g.appendChild(p); };
+  var tip = function (t, fn) { var g = d.querySelector('#load .gantry'), old = d.getElementById('loadtip'); if (old) old.remove(); var p = d.createElement(fn ? 'button' : 'p'); p.id = 'loadtip'; p.textContent = window.roubeerRun.words(t); if (fn) { p.className = 'go thin'; p.onclick = fn; } g.appendChild(p); };
   if (ios) tip('To keep it like an app, tap Share (it may be behind the three dots), then Add to Home Screen. Do it before you start a world: the app keeps its own.');
   // Browsers that can install the game say so after a while: on the first board if it is still up, and always on the title.
   var tell = function (fn) { window.roubeerInstall = fn; dispatchEvent(new Event('roubeer-install')); var t = d.getElementById('loadtip'); if (!fn && t) t.remove(); };

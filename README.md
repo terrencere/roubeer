@@ -6,6 +6,8 @@
 
 Roubeer is an open world you can dig up, build on and fight over. You wear heavy armour, with a robotic arm on your back and a sharp steel shield on your left arm. Play alone, or with up to three friends on any mix of devices.
 
+*Le jeu se joue aussi en français, à la façon du Québec. Choisis Français sur l'écran titre.*
+
 ## Which one is for me?
 
 | Your device | What to do |
@@ -16,20 +18,39 @@ Roubeer is an open world you can dig up, build on and fight over. You wear heavy
 | Android | [Play in Chrome](https://terrencere.github.io/roubeer/play/), then tap Install. Or [download the APK](https://github.com/terrencere/roubeer/releases/latest) |
 | Chromebook, Linux, anything else | [Play in the browser](https://terrencere.github.io/roubeer/play/) |
 
-## New in 1.2.0
+## New in 1.2.1
 
-- **Block with the shield.** In fight mode, hold Shift, or Guard on a touch screen. He turns the shield to meet each blow: high, low, left, right, front or back. Raise it at the last moment and the enemy stumbles.
-- **Harder stone, layer by layer.** Seven kinds of ground, each tougher to dig than the one above, down to a floor that nothing breaks.
-- **Twenty ores and minerals** in five rarities, a smelter to melt them in, and 100 pieces of armour and tools to make from them.
-- **Two new lands:** snow in the north-west, ash and lava in the north-east.
-- **Five strongholds.** Beat everyone in one and the mine under it is yours, with a mineral you find nowhere else.
-- **The Brood Dome.** Five minerals make five seals, and five seals make the key to a sealed door in the city. Behind it waits a giant machine with rockets. Lose, and the door locks again and you need a new key.
-- **The leg module.** Win, and you ride off on six legs with the arm on your back plugged in, four times as fast as you run.
-- **Stronger enemies:** shieldbearers, reavers, fire throwers, juggernauts, night wardens, bears, dire wolves, cinder hounds and five chieftains. Every difficulty is a little harder.
-- **When you fall,** your things wait in a chest on the spot. Settings has a switch to keep them on you instead.
-- Worlds from older versions open just as you left them, with the new places added.
+**With friends**
 
-Everyone who plays together needs 1.2.0.
+- **Grab a friend and throw them.** Pick them up with the arm like anything else, then let fly. Whoever is in the claw breaks free with four quick jumps, and raiders in the way of a flying friend regret it.
+- **Trade.** Walk up to a friend and press F, or tap Trade. Materials and gear both work, and nothing changes hands until you both agree.
+- **Friendly fire, on or off.** It starts off, and the host has the switch, in Settings and on the Play together board. With it on, blows, blasts and hard landings hurt friends too.
+
+**Building**
+
+- **Build with light.** Turn a volt cell into a lamp that stays lit. Take it down and you get the cell back.
+- **A build menu in sections,** with the workbench and the furnace first. On a phone you can now swipe through the parts.
+
+**Under the ground**
+
+- **More common ore, less of the precious kind.** Listening for metal now takes a quarter of the arm's charge.
+- **The mines under the strongholds grow back** a few minutes after you empty them.
+- **No more ore hanging in the air.** Dig the rock away and it drops, or catches on the nearest wall.
+
+**In the water**
+
+- **New water,** with waves on the sea, foam along the shore, reflections and a proper splash.
+- **A new way to swim,** and no more running across the river by jumping.
+
+**And also**
+
+- **French, the way Quebec speaks it.** Choose it on the title screen or in Settings.
+- **Pink armour.**
+- **Quests can be closed** with an X and opened again with the tag, or the L key.
+- **The watchtower ladders are fixed.** They ran straight through a wall.
+- **Your worlds come along.** A world you already have gets all of this the next time you open it, and keeps everything you built. The game puts by a copy from just before the update, and Settings has a button to go back to it.
+
+Everyone who plays together needs 1.2.1.
 
 ## Playing together
 
@@ -41,11 +62,14 @@ There is no account to make. Players link straight to each other, so everyone in
 
 ## What is in the world
 
-- Real digging. Cut into hills, tunnel under ruins and find what is buried there.
-- 22 named places, from the village of Ninegate to the towers of The Spindles, on a map that fills in as you explore.
-- 30 building parts in timber, stone and scrap metal that snap together.
-- Fighting with the shield, the arm, or both at once.
+- Real digging. Cut into hills, tunnel under ruins and find what is buried there, through seven kinds of ground that get harder the deeper you go.
+- 22 named places, from the village of Ninegate to the towers of The Spindles, on a map that fills in as you explore. Snow in the north-west, ash and lava in the north-east.
+- Twenty ores and minerals in five rarities, a furnace to melt them in, and 100 pieces of armour and tools to make from them.
+- 31 building parts in timber, stone and scrap metal that snap together.
+- Fighting with the shield, the arm, or both at once. Raise the shield at the last moment and the enemy stumbles.
 - Four attachments for the arm: swing line, digging jaws, salvage magnet and cutting wheel.
+- Five strongholds, each with a mine and a mineral you find nowhere else. Together they make the key to a sealed dome in the city, and to what waits inside.
+- A leg module to win: six legs under you, four times as fast as you run.
 - Deer, boar, bears and wolves roam the land, and old machines walk at night.
 - Difficulty from Peaceful to Brutal, and enemies from Few to Swarms.
 
